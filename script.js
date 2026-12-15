@@ -107,7 +107,7 @@
 
 /* Rotating profile photo: put your pictures in a "photos" folder and list them here */
 (function () {
-  const PHOTOS = ["photos/photo1.jpg", "photos/photo2.jpg", "photos/photo3.jpg"];
+  const PHOTOS = ["photos/photo1.jpeg", "photos/photo2.jpeg", "photos/photo3.jpeg"];
   const frame = document.getElementById("frame");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const load = src => new Promise(res => {
