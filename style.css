@@ -1,0 +1,153 @@
+  :root {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --surface: #F4F8FF;
+    --ink: #0B1B2B;
+    --muted: #4A5A6A;
+    --line: #DCE5F0;
+    --signal: #1F5BFF;
+    --signal-ink: #FFFFFF;
+    --trace: #1F5BFF;
+    --mint: #17B67C;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Top bar */
+  header.top { position: absolute; inset: 0 0 auto 0; z-index: 3; padding: 1.25rem 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .mark { font-family: var(--head); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero banner */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 0 9rem;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(31, 91, 255, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 78%, rgba(23, 182, 124, 0.18), transparent 40%),
+      linear-gradient(rgba(11, 27, 43, 0.045) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, rgba(11, 27, 43, 0.045) 1px, transparent 1px) 0 0 / 44px 100%,
+      linear-gradient(135deg, #EEF4FF 0%, #FFFFFF 50%, #ECFBF4 100%);
+    border-bottom: 1.5px solid var(--line);
+  }
+  .banner canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 190px; pointer-events: none; }
+  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+  h1 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.25rem;
+  }
+  .lead { max-width: 38rem; font-size: 1.2rem; color: var(--muted); margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+
+  /* Profile photo that rotates */
+  .photo {
+    width: clamp(200px, 27vw, 310px);
+    aspect-ratio: 1;
+    padding: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--signal), var(--mint));
+    box-shadow: 0 18px 50px rgba(31, 91, 255, 0.22);
+  }
+  .frame { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #fff; }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease; }
+  .frame img.on { opacity: 1; }
+  .initials { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--head); font-weight: 700; font-size: 4rem; color: var(--signal); background: var(--surface); }
+
+  /* Sections */
+  section { padding: 3.5rem 0 1rem; }
+  h2 {
+    font-family: var(--head);
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+  .about p { max-width: 42rem; margin: 0 0 1rem; }
+
+  /* Projects as rows */
+  .project {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 2rem;
+    padding: 1.5rem 0;
+    border-top: 1.5px solid var(--line);
+  }
+  .project:last-child { border-bottom: 1.5px solid var(--line); }
+  .project h3 { font-family: var(--head); font-size: 1.35rem; margin: 0 0 0.25rem; }
+  .project p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.9rem 0 0; }
+  .tags li { font-size: 0.85rem; padding: 0.15rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .project .go { align-self: start; font-weight: 600; white-space: nowrap; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem 2.5rem; }
+  .skills h3 { font-family: var(--head); font-size: 1.1rem; margin: 0 0 0.4rem; }
+  .skills p { margin: 0; color: var(--muted); }
+
+  /* GitHub */
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-bottom: 1.75rem; }
+  .stat b { display: block; font-family: var(--head); font-size: 2.4rem; line-height: 1; }
+  .stat span { color: var(--muted); }
+  .langbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--line); }
+  .langbar i { display: block; height: 100%; }
+  .legend { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+  .legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 0.45rem; }
+  .repos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.6rem; }
+  .repos a { font-weight: 600; }
+  .repos span { color: var(--muted); margin-left: 0.5rem; }
+  .note { color: var(--muted); }
+
+  .muted { color: var(--muted); }
+
+  /* Contact + footer */
+  .contact p { max-width: 36rem; margin: 0 0 1.25rem; }
+  footer { padding: 3rem 0; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 640px) {
+    .project { grid-template-columns: 1fr; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .photo { order: -1; width: 200px; }
+    .banner { padding: 7rem 0 8rem; }
+    nav { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .frame img { transition: none; }
+  }
