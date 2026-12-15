@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samyak Pandit | Electronics &amp; Telecommunication Engineering Student</title>
+<meta name="description" content="Portfolio of Samyak Pandit, a third-year Electronics and Telecommunication engineering student at Zeal College of Engineering &amp; Research, Pune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #EEF1F5;
+    --surface: #FFFFFF;
+    --ink: #14202B;
+    --muted: #55626F;
+    --line: #C9D2DC;
+    --signal: #1F5BFF;
+    --signal-ink: #FFFFFF;
+    --trace: #1F5BFF;
+    --grid: rgba(20, 32, 43, 0.07);
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1720;
+      --surface: #16212C;
+      --ink: #E7EDF3;
+      --muted: #9AA8B5;
+      --line: #2A3947;
+      --signal: #6C93FF;
+      --signal-ink: #0F1720;
+      --trace: #5CE0A6;
+      --grid: rgba(231, 237, 243, 0.06);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Top bar */
+  header.top { padding: 1.25rem 0; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .mark { font-family: var(--head); font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: 3.5rem 0 2rem; }
+  h1 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.25rem;
+  }
+  .lead { max-width: 38rem; font-size: 1.2rem; color: var(--muted); margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+
+  /* The one memorable element: a signal trace */
+  .scope {
+    margin-top: 2.5rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 100%,
+      var(--surface);
+    overflow: hidden;
+  }
+  .scope canvas { display: block; width: 100%; height: 170px; }
+
+  /* Sections */
+  section { padding: 3.5rem 0 1rem; }
+  h2 {
+    font-family: var(--head);
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+  .about p { max-width: 42rem; margin: 0 0 1rem; }
+
+  /* Projects as rows */
+  .project {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 2rem;
+    padding: 1.5rem 0;
+    border-top: 1.5px solid var(--line);
+  }
+  .project:last-child { border-bottom: 1.5px solid var(--line); }
+  .project h3 { font-family: var(--head); font-size: 1.35rem; margin: 0 0 0.25rem; }
+  .project p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.9rem 0 0; }
+  .tags li { font-size: 0.85rem; padding: 0.15rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .project .go { align-self: start; font-weight: 600; white-space: nowrap; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem 2.5rem; }
+  .skills h3 { font-family: var(--head); font-size: 1.1rem; margin: 0 0 0.4rem; }
+  .skills p { margin: 0; color: var(--muted); }
+
+  /* GitHub */
+  .stats { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-bottom: 1.75rem; }
+  .stat b { display: block; font-family: var(--head); font-size: 2.4rem; line-height: 1; }
+  .stat span { color: var(--muted); }
+  .langbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--line); }
+  .langbar i { display: block; height: 100%; }
+  .legend { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+  .legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 0.45rem; }
+  .repos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.6rem; }
+  .repos a { font-weight: 600; }
+  .repos span { color: var(--muted); margin-left: 0.5rem; }
+  .note { color: var(--muted); }
+
+  /* Contact + footer */
+  .contact p { max-width: 36rem; margin: 0 0 1.25rem; }
+  footer { padding: 3rem 0; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 640px) {
+    .project { grid-template-columns: 1fr; }
+    nav { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Samyak Pandit</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Samyak Pandit</h1>
+    <!-- EDIT: change this sentence to describe yourself -->
+    <p class="lead">Third-year Electronics &amp; Telecommunication engineering student at Zeal College of Engineering &amp; Research, Pune. I build and break things to understand how networks and systems really work.</p>
+    <div class="actions">
+      <a class="btn primary" id="link-resume" href="resume.pdf">Download resume</a>
+      <a class="btn" id="link-github" href="#">GitHub</a>
+      <a class="btn" id="link-linkedin" href="#">LinkedIn</a>
+    </div>
+    <div class="scope" aria-hidden="true"><canvas id="trace"></canvas></div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <!-- EDIT: write 2 or 3 short paragraphs about you -->
+      <p>I study Electronics and Telecommunication, and I spend most of my free time learning how data moves across networks and how to keep it safe.</p>
+      <p>I like hands-on work: setting up virtual labs, building small projects, and writing down what I learn. I am currently looking for internships and project opportunities.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <!-- EDIT: copy one <article> block for each project. Replace the text and the link. -->
+      <article class="project">
+        <div>
+          <h3>Project name one</h3>
+          <p>One or two sentences: what it does, the problem it solves, and what you built.</p>
+          <ul class="tags"><li>Python</li><li>Networking</li></ul>
+        </div>
+        <a class="go" href="https://github.com/SamyakPandit">View on GitHub</a>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Project name two</h3>
+          <p>One or two sentences: what it does, the problem it solves, and what you built.</p>
+          <ul class="tags"><li>Linux</li><li>Security</li></ul>
+        </div>
+        <a class="go" href="https://github.com/SamyakPandit">View on GitHub</a>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>Project name three</h3>
+          <p>One or two sentences: what it does, the problem it solves, and what you built.</p>
+          <ul class="tags"><li>Embedded</li><li>C</li></ul>
+        </div>
+        <a class="go" href="https://github.com/SamyakPandit">View on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <!-- EDIT: change the groups and items -->
+      <div class="skills">
+        <div><h3>Languages</h3><p>Python, C, HTML and CSS</p></div>
+        <div><h3>Networking and security</h3><p>TCP/IP, Linux, virtual labs</p></div>
+        <div><h3>Tools</h3><p>Git and GitHub, VS Code, Wireshark</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="wrap">
+      <h2>GitHub activity</h2>
+      <div class="stats" id="stats" hidden>
+        <div class="stat"><b id="s-repos">-</b><span>public repositories</span></div>
+        <div class="stat"><b id="s-stars">-</b><span>stars earned</span></div>
+        <div class="stat"><b id="s-followers">-</b><span>followers</span></div>
+      </div>
+      <div id="langs" hidden>
+        <div class="langbar" id="langbar" role="img" aria-label="Languages used across public repositories"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <ul class="repos" id="repos"></ul>
+      <p class="note" id="gh-note">Loading live data from GitHub...</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I am open to internships, collaborations and conversations about networks and security. The quickest way to reach me is email.</p>
+      <div class="actions">
+        <a class="btn primary" id="link-email" href="#">Send an email</a>
+        <a class="btn" id="link-linkedin-2" href="#">Message on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="year"></span> Samyak Pandit</div>
+</footer>
+
+<script>
+  /* ===== EDIT THESE THREE LINES FIRST ===== */
+  const GITHUB   = "SamyakPandit";
+  const LINKEDIN = "https://www.linkedin.com/in/YOUR-LINKEDIN-NAME/";
+  const EMAIL    = "your.email@example.com";
+  /* ======================================= */
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("link-github").href = "https://github.com/" + GITHUB;
+  document.getElementById("link-linkedin").href = LINKEDIN;
+  document.getElementById("link-linkedin-2").href = LINKEDIN;
+  document.getElementById("link-email").href = "mailto:" + EMAIL;
+
+  /* Signal trace in the hero */
+  (function () {
+    const canvas = document.getElementById("trace");
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w, h, t = 0;
+
+    function size() {
+      const dpr = window.devicePixelRatio || 1;
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function draw() {
+      const color = getComputedStyle(document.documentElement).getPropertyValue("--trace").trim();
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.strokeStyle = color;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 2) {
+        const p = x / w * Math.PI * 6 + t;
+        const y = h / 2 + Math.sin(p) * h * 0.22 + Math.sin(p * 2.7 + 1) * h * 0.1 + Math.sin(p * 0.4) * h * 0.08;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      if (!reduce) { t += 0.012; requestAnimationFrame(draw); }
+    }
+    size(); draw();
+    window.addEventListener("resize", () => { size(); if (reduce) draw(); });
+  })();
+
+  /* Live GitHub data (public, no login needed) */
+  (async function () {
+    const note = document.getElementById("gh-note");
+    try {
+      const [uRes, rRes] = await Promise.all([
+        fetch("https://api.github.com/users/" + GITHUB),
+        fetch("https://api.github.com/users/" + GITHUB + "/repos?per_page=100&sort=updated")
+      ]);
+      if (!uRes.ok || !rRes.ok) throw new Error("GitHub request failed");
+      const user = await uRes.json();
+      const repos = (await rRes.json()).filter(r => !r.fork);
+
+      document.getElementById("s-repos").textContent = user.public_repos;
+      document.getElementById("s-followers").textContent = user.followers;
+      document.getElementById("s-stars").textContent = repos.reduce((n, r) => n + r.stargazers_count, 0);
+      document.getElementById("stats").hidden = false;
+
+      const counts = {};
+      repos.forEach(r => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const total = entries.reduce((n, e) => n + e[1], 0);
+      const palette = ["#1F5BFF", "#0E9F6E", "#E8A317", "#D6456B", "#7A5AF8", "#5B6B7B"];
+      if (total) {
+        const bar = document.getElementById("langbar");
+        const legend = document.getElementById("legend");
+        entries.forEach(([name, n], i) => {
+          const seg = document.createElement("i");
+          seg.style.width = (n / total * 100) + "%";
+          seg.style.background = palette[i];
+          bar.appendChild(seg);
+          const li = document.createElement("li");
+          li.style.setProperty("--c", palette[i]);
+          li.textContent = name + " (" + Math.round(n / total * 100) + "%)";
+          legend.appendChild(li);
+        });
+        document.getElementById("langs").hidden = false;
+      }
+
+      const list = document.getElementById("repos");
+      repos.slice(0, 4).forEach(r => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = r.html_url; a.textContent = r.name;
+        li.appendChild(a);
+        if (r.description) {
+          const s = document.createElement("span");
+          s.textContent = r.description;
+          li.appendChild(s);
+        }
+        list.appendChild(li);
+      });
+      note.hidden = true;
+    } catch (e) {
+      note.innerHTML = 'Live stats are unavailable right now. See my work on <a href="https://github.com/' + GITHUB + '">GitHub</a>.';
+    }
+  })();
+</script>
+</body>
+</html>
